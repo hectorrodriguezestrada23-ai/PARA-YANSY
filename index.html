@@ -3,7 +3,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#061b12">
 <title>Para Yansy 💚</title>
 
 <style>
@@ -13,12 +14,21 @@
     box-sizing: border-box;
 }
 
+html {
+    min-height: 100%;
+    background: #061b12;
+}
+
 body {
     min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
+    padding: 30px 15px;
+    overflow-x: hidden;
+    position: relative;
     font-family: 'Segoe UI', sans-serif;
     background:
         radial-gradient(circle at 20% 20%, #174d35, transparent 40%),
@@ -31,18 +41,25 @@ body {
 
 .glow {
     position: fixed;
-    width: 350px;
-    height: 350px;
+    width: 300px;
+    height: 300px;
     background: #35d68b;
-    filter: blur(150px);
+    filter: blur(120px);
     opacity: 0.13;
     border-radius: 50%;
+    pointer-events: none;
     animation: glow 6s infinite alternate;
 }
 
 @keyframes glow {
-    from { transform: scale(0.8); opacity: 0.10; }
-    to { transform: scale(1.3); opacity: 0.22; }
+    from {
+        transform: scale(0.8);
+        opacity: 0.10;
+    }
+    to {
+        transform: scale(1.3);
+        opacity: 0.22;
+    }
 }
 
 /* Corazones flotantes */
@@ -55,6 +72,7 @@ body {
     pointer-events: none;
     animation: floatUp linear forwards;
     filter: drop-shadow(0 0 8px #35d68b);
+    z-index: 1;
 }
 
 @keyframes floatUp {
@@ -70,21 +88,21 @@ body {
     }
 }
 
-/* Carta */
+/* Contenedor principal */
 
 .container {
     position: relative;
     z-index: 2;
-    width: 90%;
+    width: 100%;
     max-width: 440px;
-    padding: 20px;
-    animation: appear 1.5s ease;
+    margin: auto;
+    animation: appear 1.2s ease;
 }
 
 @keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(40px) scale(0.95);
+        transform: translateY(30px) scale(0.96);
     }
     to {
         opacity: 1;
@@ -92,14 +110,18 @@ body {
     }
 }
 
+/* Carta */
+
 .card {
     position: relative;
+    width: 100%;
     text-align: center;
-    padding: 45px 30px;
+    padding: 42px 28px;
     border: 1px solid rgba(112, 255, 180, 0.22);
     border-radius: 25px;
-    background: rgba(12, 44, 29, 0.75);
+    background: rgba(12, 44, 29, 0.82);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     box-shadow:
         0 0 40px rgba(48, 207, 125, 0.12),
         inset 0 0 30px rgba(48, 207, 125, 0.04);
@@ -124,8 +146,12 @@ body {
 }
 
 @keyframes shine {
-    to { transform: translate(60%, 60%); }
+    to {
+        transform: translate(60%, 60%);
+    }
 }
+
+/* Corazón principal */
 
 .small-heart {
     font-size: 42px;
@@ -141,49 +167,55 @@ body {
     45% { transform: scale(1.15); }
 }
 
+/* Títulos */
+
 h1 {
-    font-size: 36px;
+    font-size: clamp(30px, 8vw, 36px);
     margin: 15px 0;
     color: #8af5b9;
     letter-spacing: 1px;
     text-shadow: 0 0 20px rgba(89, 245, 160, 0.3);
+    overflow-wrap: anywhere;
 }
 
 .subtitle {
     color: #b5e7ca;
-    font-size: 13px;
-    letter-spacing: 3px;
+    font-size: 12px;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
-    margin-bottom: 28px;
+    margin-bottom: 25px;
 }
 
+/* Mensaje */
+
 .message {
+    position: relative;
     color: #e0f5e8;
-    font-size: 16px;
-    line-height: 1.9;
-    margin-bottom: 25px;
+    font-size: 15px;
+    line-height: 1.85;
+    margin-bottom: 22px;
+    overflow-wrap: break-word;
 }
 
 .message strong {
     color: #83f4b2;
 }
 
-.signature {
-    color: #8af5b9;
-    font-size: 17px;
-    font-style: italic;
-    margin-top: 25px;
-}
+/* Botón */
 
 button {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    max-width: 100%;
     border: 1px solid rgba(120, 255, 180, 0.4);
     background: linear-gradient(135deg, #268c59, #176b43);
     color: white;
-    padding: 13px 25px;
+    padding: 13px 22px;
     border-radius: 30px;
     cursor: pointer;
     font-size: 14px;
-    margin-top: 15px;
+    font-family: inherit;
     transition: 0.3s;
     box-shadow: 0 0 20px rgba(47, 210, 125, 0.15);
 }
@@ -193,25 +225,41 @@ button:hover {
     box-shadow: 0 0 25px rgba(70, 240, 150, 0.35);
 }
 
+button:active {
+    transform: scale(0.96);
+}
+
+/* Mensaje secreto */
+
 .hidden-message {
     max-height: 0;
     opacity: 0;
     overflow: hidden;
-    transition: all 0.8s ease;
+    transition: max-height 0.8s ease, opacity 0.8s ease, margin 0.8s ease;
     color: #a4f6c2;
     line-height: 1.8;
-    font-size: 15px;
+    font-size: 14px;
+    overflow-wrap: break-word;
 }
 
 .hidden-message.show {
-    max-height: 160px;
+    max-height: 220px;
     opacity: 1;
     margin-top: 22px;
 }
 
+/* Firma */
+
+.signature {
+    color: #8af5b9;
+    font-size: 16px;
+    font-style: italic;
+    margin-top: 25px;
+}
+
 .footer {
-    margin-top: 28px;
-    font-size: 11px;
+    margin-top: 25px;
+    font-size: 10px;
     color: #8eb8a0;
     letter-spacing: 1px;
 }
@@ -223,24 +271,106 @@ button:hover {
     color: #a6ffc9;
     pointer-events: none;
     animation: sparkle 3s ease-in-out infinite;
+    z-index: 1;
 }
 
 @keyframes sparkle {
-    0%, 100% { opacity: 0.1; transform: scale(0.5); }
-    50% { opacity: 1; transform: scale(1.3); }
+    0%, 100% {
+        opacity: 0.1;
+        transform: scale(0.5);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
 }
 
-@media(max-width: 480px) {
-    .card {
-        padding: 38px 22px;
+/* CELULARES */
+
+@media (max-width: 600px) {
+    body {
+        align-items: flex-start;
+        padding:
+            max(25px, env(safe-area-inset-top))
+            16px
+            max(25px, env(safe-area-inset-bottom));
     }
 
-    h1 {
-        font-size: 32px;
+    .container {
+        max-width: 420px;
+        margin: auto;
+    }
+
+    .card {
+        padding: 35px 22px;
+        border-radius: 22px;
+    }
+
+    .small-heart {
+        font-size: 38px;
+    }
+
+    .subtitle {
+        font-size: 10px;
+        letter-spacing: 2px;
+        margin-bottom: 22px;
     }
 
     .message {
+        font-size: 14px;
+        line-height: 1.85;
+    }
+
+    button {
+        font-size: 13px;
+        padding: 13px 19px;
+    }
+
+    .signature {
         font-size: 15px;
+    }
+
+    .footer {
+        font-size: 9px;
+    }
+}
+
+/* CELULARES MUY PEQUEÑOS */
+
+@media (max-width: 360px) {
+    body {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .card {
+        padding: 30px 17px;
+    }
+
+    .message {
+        font-size: 13px;
+    }
+
+    .subtitle {
+        letter-spacing: 1.5px;
+    }
+}
+
+/* Pantallas con poca altura */
+
+@media (max-height: 650px) and (min-width: 601px) {
+    body {
+        align-items: flex-start;
+    }
+}
+
+/* Respeto a usuarios que reducen animaciones */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
 </style>
@@ -251,6 +381,7 @@ button:hover {
 <div class="glow"></div>
 
 <div class="container">
+
     <div class="card">
 
         <div class="small-heart">💚</div>
@@ -263,11 +394,13 @@ button:hover {
             No sé si te lo he dicho lo suficiente,
             pero quería que supieras algo...
             <br><br>
+
             <strong>Me gustas mucho.</strong>
             Me gusta hablar contigo, saber de ti
             y esa manera tan especial que tienes
             de hacer que mis días sean un poquito mejores.
             <br><br>
+
             No necesito una ocasión especial
             para recordártelo. Simplemente quería
             que hoy lo supieras. 💚
@@ -295,20 +428,30 @@ button:hover {
         </div>
 
     </div>
+
 </div>
 
 <script>
 
 // Corazones flotantes
+
 function createHeart() {
+
     const heart = document.createElement("div");
+
     heart.className = "heart";
-    heart.innerHTML = ["💚", "♡", "💚", "♥"][Math.floor(Math.random() * 4)];
+
+    heart.innerHTML = ["💚", "♡", "💚", "♥"][
+        Math.floor(Math.random() * 4)
+    ];
 
     heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
 
     const duration = 5 + Math.random() * 6;
+
     heart.style.animationDuration = duration + "s";
 
     document.body.appendChild(heart);
@@ -316,36 +459,52 @@ function createHeart() {
     setTimeout(() => heart.remove(), duration * 1000);
 }
 
-setInterval(createHeart, 350);
+setInterval(createHeart, 450);
+
 
 // Revelar mensaje
+
 function revealMessage() {
+
     const message = document.getElementById("secret");
+
     message.classList.toggle("show");
 
     if (message.classList.contains("show")) {
+
         for (let i = 0; i < 15; i++) {
             setTimeout(createHeart, i * 100);
         }
+
     }
+
 }
 
+
 // Destellos decorativos
+
 function createSparkle() {
+
     const sparkle = document.createElement("div");
+
     sparkle.className = "sparkle";
+
     sparkle.innerHTML = "✦";
 
     sparkle.style.left = Math.random() * 100 + "vw";
+
     sparkle.style.top = Math.random() * 100 + "vh";
-    sparkle.style.fontSize = (8 + Math.random() * 12) + "px";
+
+    sparkle.style.fontSize =
+        (8 + Math.random() * 12) + "px";
 
     document.body.appendChild(sparkle);
 
     setTimeout(() => sparkle.remove(), 3000);
+
 }
 
-setInterval(createSparkle, 500);
+setInterval(createSparkle, 700);
 
 </script>
 
