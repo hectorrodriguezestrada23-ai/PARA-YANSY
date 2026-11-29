@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Yansy 💚</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background:
+        radial-gradient(circle at 20% 20%, #174d35, transparent 40%),
+        radial-gradient(circle at 80% 80%, #123e2b, transparent 45%),
+        #061b12;
+    color: white;
+}
+
+/* Fondo luminoso */
+
+.glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: #35d68b;
+    filter: blur(150px);
+    opacity: 0.13;
+    border-radius: 50%;
+    animation: glow 6s infinite alternate;
+}
+
+@keyframes glow {
+    from { transform: scale(0.8); opacity: 0.10; }
+    to { transform: scale(1.3); opacity: 0.22; }
+}
+
+/* Corazones flotantes */
+
+.heart {
+    position: fixed;
+    bottom: -50px;
+    color: #50e69a;
+    opacity: 0;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    filter: drop-shadow(0 0 8px #35d68b);
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.6);
+        opacity: 0;
+    }
+    15% { opacity: 0.8; }
+    85% { opacity: 0.7; }
+    100% {
+        transform: translateY(-115vh) rotate(35deg) scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* Carta */
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 440px;
+    padding: 20px;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.card {
+    position: relative;
+    text-align: center;
+    padding: 45px 30px;
+    border: 1px solid rgba(112, 255, 180, 0.22);
+    border-radius: 25px;
+    background: rgba(12, 44, 29, 0.75);
+    backdrop-filter: blur(20px);
+    box-shadow:
+        0 0 40px rgba(48, 207, 125, 0.12),
+        inset 0 0 30px rgba(48, 207, 125, 0.04);
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 300%;
+    height: 300%;
+    background: linear-gradient(
+        115deg,
+        transparent 40%,
+        rgba(255,255,255,0.04) 50%,
+        transparent 60%
+    );
+    animation: shine 7s infinite;
+    pointer-events: none;
+}
+
+@keyframes shine {
+    to { transform: translate(60%, 60%); }
+}
+
+.small-heart {
+    font-size: 42px;
+    display: inline-block;
+    animation: heartbeat 1.5s infinite;
+    filter: drop-shadow(0 0 12px #45e99a);
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.2); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+}
+
+h1 {
+    font-size: 36px;
+    margin: 15px 0;
+    color: #8af5b9;
+    letter-spacing: 1px;
+    text-shadow: 0 0 20px rgba(89, 245, 160, 0.3);
+}
+
+.subtitle {
+    color: #b5e7ca;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+}
+
+.message {
+    color: #e0f5e8;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.message strong {
+    color: #83f4b2;
+}
+
+.signature {
+    color: #8af5b9;
+    font-size: 17px;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+button {
+    border: 1px solid rgba(120, 255, 180, 0.4);
+    background: linear-gradient(135deg, #268c59, #176b43);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 15px;
+    transition: 0.3s;
+    box-shadow: 0 0 20px rgba(47, 210, 125, 0.15);
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 0 25px rgba(70, 240, 150, 0.35);
+}
+
+.hidden-message {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.8s ease;
+    color: #a4f6c2;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.hidden-message.show {
+    max-height: 160px;
+    opacity: 1;
+    margin-top: 22px;
+}
+
+.footer {
+    margin-top: 28px;
+    font-size: 11px;
+    color: #8eb8a0;
+    letter-spacing: 1px;
+}
+
+/* Destellos */
+
+.sparkle {
+    position: fixed;
+    color: #a6ffc9;
+    pointer-events: none;
+    animation: sparkle 3s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.1; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1.3); }
+}
+
+@media(max-width: 480px) {
+    .card {
+        padding: 38px 22px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="container">
+    <div class="card">
+
+        <div class="small-heart">💚</div>
+
+        <p class="subtitle">Una pequeña carta para ti</p>
+
+        <h1>Yansy</h1>
+
+        <div class="message">
+            No sé si te lo he dicho lo suficiente,
+            pero quería que supieras algo...
+            <br><br>
+            <strong>Me gustas mucho.</strong>
+            Me gusta hablar contigo, saber de ti
+            y esa manera tan especial que tienes
+            de hacer que mis días sean un poquito mejores.
+            <br><br>
+            No necesito una ocasión especial
+            para recordártelo. Simplemente quería
+            que hoy lo supieras. 💚
+        </div>
+
+        <button onclick="revealMessage()">
+            Hay algo más para ti ♡
+        </button>
+
+        <div class="hidden-message" id="secret">
+            Y si alguna vez te preguntas si alguien
+            sonríe al pensar en ti...
+            <br>
+            La respuesta es sí. 💚
+            <br><br>
+            <span style="font-size: 22px;">♡</span>
+        </div>
+
+        <div class="signature">
+            Con cariño, Héctor.
+        </div>
+
+        <div class="footer">
+            HECHO CON UN POQUITO DE CARIÑO 💚
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+// Corazones flotantes
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["💚", "♡", "💚", "♥"][Math.floor(Math.random() * 4)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+    const duration = 5 + Math.random() * 6;
+    heart.style.animationDuration = duration + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), duration * 1000);
+}
+
+setInterval(createHeart, 350);
+
+// Revelar mensaje
+function revealMessage() {
+    const message = document.getElementById("secret");
+    message.classList.toggle("show");
+
+    if (message.classList.contains("show")) {
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createHeart, i * 100);
+        }
+    }
+}
+
+// Destellos decorativos
+function createSparkle() {
+    const sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+    sparkle.innerHTML = "✦";
+
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = Math.random() * 100 + "vh";
+    sparkle.style.fontSize = (8 + Math.random() * 12) + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 3000);
+}
+
+setInterval(createSparkle, 500);
+
+</script>
+
+</body>
+</html>
